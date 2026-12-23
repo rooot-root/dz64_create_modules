@@ -1,43 +1,44 @@
-# my_own_namespace.yandex_cloud_elk
+# Домашнее задание к занятию «Создание собственных модулей» Кошелев Дмитрий
 
-Custom Ansible collection containing the `my_own_module` module and the `my_own_role` role.
 
-## Modules
+Пользовательская коллекция Ansible, содержащая модуль `my_own_module` и роль `my_own_role`.
+
+## Модули
 
 ### my_own_module
 
-Creates a text file on the remote host at the given `path` with the given `content`.
-Idempotent: if the file already exists with the same content, no changes are made.
+Создаёт текстовый файл на удалённом хосте по пути, заданному в параметре `path`, с содержимым, заданным в параметре `content`.
+Идемпотентен: если файл уже существует с тем же содержимым, изменения не вносятся.
 
-Parameters:
-- `path` (required, str): Path to the file to create.
-- `content` (required, str): Content to write into the file.
+Параметры:
+- `path` (обязательный, str): Путь к создаваемому файлу.
+- `content` (обязательный, str): Содержимое, записываемое в файл.
 
-Example:
+Пример:
 
-    - name: Create file with content
+    - name: Создать файл с содержимым
       my_own_namespace.yandex_cloud_elk.my_own_module:
         path: /tmp/test.txt
-        content: "Hello from module"
+        content: "Привет из модуля"
 
-## Roles
+## Роли
 
 ### my_own_role
 
-Uses `my_own_module` to create a file. All parameters have defaults in `defaults/main.yml`.
+Использует `my_own_module` для создания файла. Все параметры имеют значения по умолчанию в `defaults/main.yml`.
 
-Defaults:
+Значения по умолчанию:
 - `my_own_module_path`: `/tmp/default_path.txt`
 - `my_own_module_content`: `Default content`
 
-Example:
+Пример:
 
-    - name: Use my_own_role
+    - name: Использовать my_own_role
       hosts: localhost
       connection: local
       roles:
         - my_own_namespace.yandex_cloud_elk.my_own_role
 
-## Installation
+## Установка
 
     ansible-galaxy collection install my_own_namespace-yandex_cloud_elk-1.0.0.tar.gz
