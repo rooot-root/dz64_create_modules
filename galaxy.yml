@@ -1,0 +1,21 @@
+---
+namespace: my_own_namespace
+name: yandex_cloud_elk
+version: 1.0.0
+readme: README.md
+authors:
+  - Your Name (@rooot-root)
+description: Collection with custom my_own_module and my_own_role for file creation
+license:
+  - GPL-3.0-or-later
+tags:
+  - custom
+  - module
+  - role
+  - file
+dependencies: {}
+repository: https://github.com/rooot-root/dz64_create_modules
+documentation: https://github.com/rooot-root/dz64_create_modules
+homepage: https://github.com/rooot-root/dz64_create_modules
+issues: https://github.com/rooot-root/dz64_create_modules/issues
+build_ignore: []
